@@ -1,16 +1,16 @@
 {
-  "name": "ngx-currency",
-  "version": "19.0.0",
+  "name": "ngx-currency-br",
+  "version": "21.0.0",
   "description": "A very simple currency mask directive that allows using a number attribute with the ngModel.",
   "author": "Neri Bez Fontana",
   "license": "MIT",
-  "homepage": "https://github.com/nbfontana/ngx-currency#readme",
+  "homepage": "https://github.com/andremartinsds/ngx-currency#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nbfontana/ngx-currency"
+    "url": "https://github.com/andremartinsds/ngx-currency"
   },
   "bugs": {
-    "url": "https://github.com/nbfontana/ngx-currency/issues"
+    "url": "https://github.com/andremartinsds/ngx-currency/issues"
   },
   "keywords": [
     "angular",
@@ -22,12 +22,15 @@
     "number"
   ],
   "peerDependencies": {
-    "@angular/common": "^19.0.0",
-    "@angular/core": "^19.0.0",
-    "@angular/forms": "^19.0.0"
+    "@angular/common": ">=20.0.0 <22.0.0",
+    "@angular/core": ">=20.0.0 <22.0.0",
+    "@angular/forms": ">=20.0.0 <22.0.0"
   },
   "dependencies": {
     "tslib": "^2.5.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
 }
