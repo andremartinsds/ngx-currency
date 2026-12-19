@@ -1,9 +1,10 @@
-# ngx-currency
+# ngx-currency-br
 
-[![npm version](https://badge.fury.io/js/ngx-currency.png)](http://badge.fury.io/js/ngx-currency)
-[![GitHub issues](https://img.shields.io/github/issues/nbfontana/ngx-currency.png)](https://github.com/nbfontana/ngx-currency/issues)
-[![GitHub stars](https://img.shields.io/github/stars/nbfontana/ngx-currency.png)](https://github.com/nbfontana/ngx-currency/stargazers)
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.png)](https://raw.githubusercontent.com/nbfontana/ngx-currency/master/LICENSE)
+[![npm version](https://img.shields.io/npm/v/ngx-currency-br.svg)](https://www.npmjs.com/package/ngx-currency-br)
+[![GitHub issues](https://img.shields.io/github/issues/andremartinsds/ngx-currency.svg)](https://github.com/andremartinsds/ngx-currency/issues)
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/andremartinsds/ngx-currency/master/LICENSE.txt)
+
+Fork of [nbfontana/ngx-currency](https://github.com/nbfontana/ngx-currency) published as `ngx-currency-br`, compatible with Angular 19 to 22.
 
 ## Demo
 
@@ -23,13 +24,13 @@ https://nbfontana.github.io/ngx-currency/
 Install the package by command:
 
 ```sh
-npm install ngx-currency --save
+npm install ngx-currency-br --save
 ```
 
 Import the directive
 
 ```ts
-import { NgxCurrencyDirective } from "ngx-currency";
+import { NgxCurrencyDirective } from "ngx-currency-br";
 
 @Component({
   selector: "app-root",
@@ -88,7 +89,7 @@ Input Modes:
 You can also set options globally...
 
 ```ts
-import { provideEnvironmentNgxCurrency, NgxCurrencyInputMode } from 'ngx-currency';
+import { provideEnvironmentNgxCurrency, NgxCurrencyInputMode } from 'ngx-currency-br';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -96,7 +97,6 @@ bootstrapApplication(AppComponent, {
     provideEnvironmentNgxCurrency({
       align: "right",
       allowNegative: true,
-      allowZero: true,
       decimal: ",",
       precision: 2,
       prefix: "R$ ",

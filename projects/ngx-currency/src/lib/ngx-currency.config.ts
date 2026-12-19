@@ -3,6 +3,9 @@ import { InjectionToken } from '@angular/core';
 export interface NgxCurrencyConfig {
   align: string;
   allowNegative: boolean;
+  /**
+   * @deprecated Has no effect. Kept only so existing configurations still compile.
+   */
   allowZero: boolean;
   decimal: string;
   precision: number;
