@@ -60,7 +60,7 @@ You can set options...
 Available options:
 
 - `align` - Text alignment in input. (default: `right`)
-- `allowNegative` - If `true` can input negative values. (default: `true`)
+- `allowNegative` - If `true` can input negative values. When `false`, a negative value set on the model is still shown, and becomes positive once the user edits it. (default: `true`)
 - `decimal` - Separator of decimals (default: `'.'`)
 - `precision` - Number of decimal places (default: `2`)
 - `prefix` - Money prefix (default: `'$ '`)

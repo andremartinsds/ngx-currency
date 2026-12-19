@@ -182,7 +182,8 @@ export class InputService {
     }
 
     // let isZero = newValue == 0;
-    const operator = isNegative && allowNegative /*&& !isZero */ ? '-' : '';
+    const operator =
+      isNegative && (allowNegative || isNumber) /*&& !isZero */ ? '-' : '';
     return operator + prefix + newRawValue + suffix;
   }
 
