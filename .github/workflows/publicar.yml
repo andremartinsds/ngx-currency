@@ -1,0 +1,35 @@
+name: Publicar no npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.15.1
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      - run: npm test -- --watch=false --browsers=ChromeHeadless
+
+      - run: npm run build:lib
+
+      - name: Conferir versão da tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(node -p "require('./dist/ngx-currency/package.json').version")" = "$GITHUB_REF_NAME"
+
+      - run: npm publish
+        working-directory: dist/ngx-currency
