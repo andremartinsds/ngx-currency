@@ -29,7 +29,7 @@ export class AppComponent {
     inputMode: this.ngxCurrencyOptions.inputMode,
   });
 
-  constructor(private readonly formBuilder: FormBuilder) {
+  constructor() {
     this.form.controls.inputMode.valueChanges.subscribe(val => {
       this.ngxCurrencyOptions.inputMode = val;
 
