@@ -209,6 +209,20 @@ describe('NgxCurrencyDirective', () => {
       expect(host.control.value).toBe(10);
     });
 
+    it('shows a negative model value even when allowNegative is false', () => {
+      setup({ ...BRL, allowNegative: false }, -5);
+      expect(input.value).toBe('-R$ 5,00');
+      expect(host.control.value).toBe(-5);
+    });
+
+    it('turns a negative model value positive once edited when allowNegative is false', () => {
+      setup({ ...BRL, allowNegative: false }, -5);
+      moveCursorToEnd(input);
+      type(input, '0');
+      expect(input.value).toBe('R$ 50,00');
+      expect(host.control.value).toBe(50);
+    });
+
     it('does not go over max while typing', () => {
       setup({ ...BRL, max: 50 });
       type(input, '99999');
@@ -303,6 +317,15 @@ describe('NgxCurrencyDirective', () => {
       input.dispatchEvent(event);
       expect(event.defaultPrevented).toBeFalse();
       expect(host.control.value).toBe(10);
+    });
+
+    it('lets Enter through so the form can be submitted', () => {
+      setup(BRL, 10);
+      const event = keyboardEvent('keypress', 13);
+      input.dispatchEvent(event);
+      expect(event.defaultPrevented).toBeFalse();
+      expect(host.control.value).toBe(10);
+      expect(input.value).toBe('R$ 10,00');
     });
 
     it('prevents dropping text into the field', () => {
