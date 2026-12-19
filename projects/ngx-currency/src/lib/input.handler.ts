@@ -83,6 +83,10 @@ export class InputHandler {
 
   handleKeypress(event: KeyboardEvent): void {
     const keyCode = event.which || event.charCode || event.keyCode;
+    if (keyCode === 13) {
+      return;
+    }
+
     event.preventDefault();
     if (keyCode === 97 && event.ctrlKey) {
       return;
